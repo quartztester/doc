@@ -37,35 +37,19 @@ This documentation applies to YunoHost ≥ 12 as before that headers were a bit 
 SSOwat action takes place between the reverse proxy and the app:
 
 ```mermaid
-%%{init: { "theme": "base", "themeVariables": { "primaryColor": "#eaf7e2", "actorBkg": "#b6e39d", "actorBorder": "#4a7c2f", "actorTextColor": "#14532d", "signalColor": "#374151", "sequenceNumberColor": "#ffffff", "noteBkgColor": "#fff3cd", "noteBorderColor": "#d4a017" } } }%%
 sequenceDiagram
     autonumber
-    participant C as Client<br/>(browser)
-    box YunoHost server
-        participant N as nginx
-        participant S as SSOwat
-        participant A as App
-    end
-    C->>N: GET https://domain.tld/app
-    N->>S: check session cookie
-    alt valid session
-        S-->>N: allow + inject auth headers
-        N->>A: forward request + headers
-        A-->>C: app page, user logged in
-    else no session
+    participant C as Client
+    participant S as SSOwat
+    participant A as App
+    C->>S: GET https://domain.tld/app
+    alt already logged in
+        S->>A: forward request + auth headers
+        A-->>C: app page
+    else not logged in
         S-->>C: SSO login page
-        C->>S: submit YunoHost credentials
-        alt valid credentials
-            S->>S: create session cookie
-            S-->>C: redirect to app + Set-Cookie
-            Note over C,N: browser retries with the cookie
-            C->>N: GET https://domain.tld/app
-            N->>S: check session cookie
-            S-->>N: allow + inject auth headers
-            N->>A: forward request + headers
-        else wrong credentials
-            S-->>C: login page + error
-        end
+        C->>S: YunoHost credentials
+        S-->>C: session cookie + redirect (or error)
     end
 ```
 
