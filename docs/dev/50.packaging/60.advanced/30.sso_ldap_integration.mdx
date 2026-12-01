@@ -38,23 +38,22 @@ SSOwat action takes place between the reverse proxy and the app:
 
 ```mermaid
 flowchart LR
-  subgraph YunoHost server
-    RP["Reverse Proxy (nginx)"]
-    SSO["SSO (SSOwat)"]
-    SSOcheck{Is client logged to SSO?}
-    App
-    SSOlogin[SSO login page]
-    SSOlogincheck{Are YunoHost account credentials valid?}
+  Client(("Client\n(browser)"))
+  subgraph Server["YunoHost server"]
+    RP["Reverse proxy (nginx)"]
+    SSOcheck{"SSOwat:\nvalid session cookie?"}
+    App["App"]
+    Login["SSO login page"]
+    LoginCheck{"Credentials valid?"}
   end
-  Client -- Requesting https://domain.tld/app --> RP
-  RP --> SSO
-  SSO --> SSOcheck
-  SSOcheck -- Yes - sending configured authentication headers --> App
-  SSOcheck -- No --> SSOlogin
-  SSOlogin --> SSOlogincheck
-  Client -- Entering YunoHost account's credentials --> SSOlogin
-  SSOlogincheck -- Yes - Redirecting to https://domain.tld/app -->RP
-  SSOlogincheck -- No --> SSOlogin
+  Client -- "1. GET https://domain.tld/app" --> RP
+  RP --> SSOcheck
+  SSOcheck -- "yes: forward request + inject auth headers" --> App
+  SSOcheck -- "no" --> Login
+  Client -. "submit YunoHost credentials" .-> Login
+  Login --> LoginCheck
+  LoginCheck -- "yes: set cookie, redirect" --> RP
+  LoginCheck -- "no: show error" --> Login
 ```
 
 If set up to do so, it will check whether the client is connected to SSO, and if so injects on-the-fly the following headers:
