@@ -1,0 +1,28 @@
+name: Sync project organisation docs from project-organization repo
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  sync_project_organization:
+    runs-on: ubuntu-latest
+    permissions:
+      # Give the default GITHUB_TOKEN write permission to commit and push the changed files back to the repository.
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: YunoHost/project-organization
+          path: .sync/project-organization
+
+      - name: Regenerate the project organisation pages
+        shell: bash
+        run: ./scripts/project_organization_doc_generate.py -i .sync/project-organization -o docs
+
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "community: sync project organisation docs (${{ github.workflow }})"

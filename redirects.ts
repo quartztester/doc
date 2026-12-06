@@ -3,6 +3,7 @@ import { Options } from '@docusaurus/plugin-client-redirects';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const redirects_from_grav: Array<{ from: string; to: string }> = [
+  { from: '/community/yunohost_project_organization',       to: '/community/project_organization/', },
   { from: '/admindoc',                                to: '/admin', },
   { from: '/admin_interface',                         to: '/admin/webadmin', },
   { from: '/apps_overview',                           to: '/admin/apps/', },
