@@ -3,54 +3,36 @@ title: Validating and integrating pull requests
 description: "Best practices and the validation process for PRs, aiming for soft consensus"
 ---
 
-Due to the nature of the project, contributions are mainly made in the form of
-"pull requests" (PR) or "merge requests" (MR). The realization, the review, and
-the collective validation of PRs are important issues, since they are precisely
-what makes the project alive from a purely technical point of view.
+## Validation and integration of PR
 
-Behind each integration request can be hidden various human and technical
-issues among which stability (not breaking everything because of an unforeseen
-branching), security (not introducing flaws or malicious code), durability
-(limiting the *bus factor* and the technical debt), pragmatism ("good enough"),
-agreement with the spirit of the project (UX, ..), evolution on the short and
-long term. The review and validation process of a PR is also a complicated
-exercise insofar as it is time consuming, and can be a source of tension or
-frustration. One of the obstacles to the validation of a PR is also often
-linked to a feeling of lack of legitimacy in accepting the integration of a PR,
-or to the psychological impact of being the person who has accepted the
-integration of a PR.
+Due to the nature of the project, contributions are mainly made in the form of "pull requests" (PR) or "merge requests" (MR). The realization, the review, and the collective validation of PRs are important issues, since they are precisely what makes the project alive from a purely technical point of view.
 
-A crucial issue in the organization of the project is therefore to find a set
-of rules and good practices that allow for a fluid, balanced operation, with
-validation as much as possible by consensus, and that distributes the
-responsibility to the collective rather than to individuals.
+Behind each integration request can be hidden various human and technical issues among which stability (not breaking everything because of an unforeseen branching), security (not introducing flaws or malicious code), durability (limiting the *bus factor* and the technical debt), pragmatism ("good enough"), agreement with the spirit of the project (UX, ..), evolution on the short and long term. The review and validation process of a PR is also a complicated exercise insofar as it is time consuming, and can be a source of tension or frustration. One of the obstacles to the validation of a PR is also often linked to a feeling of lack of legitimacy in accepting the integration of a PR, or to the psychological impact of being the person who has accepted the integration of a PR.
+
+A crucial issue in the organization of the project is therefore to find a set of rules and good practices that allow for a fluid, balanced operation, with validation as much as possible by consensus, and that distributes the responsibility to the collective rather than to individuals.
 
 ## Best practices and recommendations
 
-- When a job has significant implications (or, for occasional contributors), it is strongly encouraged to discuss it in advance with the rest of the team to ensure that the imagined implementation fits with the spirit of the project and with the other work of the team
-- Correctly describe the PR and the problem it addresses (and if applicable, the technical details needed to test)
+- When a job has significant implications (or, for occasional contributors), it is strongly encouraged to discuss it in advance with the rest of the team to ensure that the imagined implementation fits with the spirit of the project and with the other work of the team.
+- Correctly describe its RP and the problem it addresses (and if applicable, the technical details needed to test)
 - Ensure the correction of problems reported by the automatic testing tools (CI)
 
 ## Validation process
 
-The objective of this process is to achieve a "soft consensus".
+This section details the process of validating the RPs in the different repositories of the project. The objective of this process is to achieve a "soft consensus".
 
-Contributors are individually and collectively responsible for gauging the
-importance of a PR to define the extent to which it should be lightly or
-thoroughly validated by other group members.
+Contributors are individually and collectively responsible for gauging the importance of an RP to define the extent to which it should be lightly or thoroughly validated by other group members.
 
-- The **"micro" PR**: it is a typographical correction, a correction for an obvious bug... These PRs can be integrated by their author without explicit validation by another member of the group.
-- The **"medium" PRs**: these are maintenance operations (e.g. updating an application, minor cleaning/refactoring, adding a small feature, ...). It is usually better to get a validation from another member of the group.
-- The **"big project" PRs**: these are new features or important refactorings, with major consequences for the future of the project or the app. It is then strongly advised to obtain a thorough validation by at least one other member of the group, and an agreement in principle from the other members.
+- The "micro" PR: it is a typographical correction, a correction for an obvious bug... These PR can be integrated by its author without explicit validation by another member of the group.
+- Medium" PRs: these are maintenance operations (e.g. updating an application, minor cleaning/refactoring, adding a small feature, ...). It is usually better to get a validation from another member of the group.
+- The "big project" PRs: these are new features or important refactorings, with major consequences for the future of the project or the app. It is then strongly advised to obtain a thorough validation by at least one other member of the group, and an agreement in principle from the other members.
 
-Other contributors may freely take part in the review of a PR. The author of a
-PR may also request or remind other contributors that their PR is awaiting
-review. After a certain period of time, if it appears that no contributor has
-time or energy available to participate in the review of a PR, then it can
-still be merged by its author.
+Other contributors may freely take part in the review of an RP. The author of an RP may also request or remind other contributors that their RP is awaiting review. After a certain period of time, if it appears that no contributor has time or energy available to participate in the review of an RP, then it can still be merged by its author.
 
-If a disagreement emerges during or after the validation of a PR, a cordial
-discussion should be held with the rest of the team in order to reach a
-consensus on the way forward. If no consensus is reached,
-[a vote](./30.decision_making.mdx) is held to make a decision, in which all
-regular contributors to the project can participate.
+If a disagreement emerges during or after the validation of a PR, a cordial discussion should be held with the rest of the team in order to reach a consensus on the way forward. If no consensus is reached, a vote is held to make a decision, in which all regular contributors to the project can participate.
+
+{/*
+  Generated by scripts/project_organization_doc_generate.py from
+  YunoHost/project-organization @ 7139905
+  Do not edit by hand: edits will be overwritten by the sync job.
+*/}

@@ -3,42 +3,49 @@ title: Apps group welcome kit
 description: "Checklist and tooling when welcoming a new member into the Apps group"
 ---
 
-The purpose of this document is to list all that is needed when you're about to
-welcome a new member into the Apps group.
+The purpose of this document is to list all is needed when you're about to welcome a new member into the App group.
 
-## Steps to perform
+## Step to perform
 
-- Add to the Apps group in GitHub ([YunoHost/teams/apps](https://github.com/orgs/YunoHost/teams/apps/members))
-- Same for YunoHost-Apps (must be owner of the [organization](https://github.com/orgs/YunoHost-Apps/people)) ([teams/apps-group/members](https://github.com/orgs/YunoHost-Apps/teams/apps-group/members))
-- Add to the Apps group on the [forum](https://forum.yunohost.org/groups/Apps)
-- Update group members in the [project organization document](https://github.com/YunoHost/project-organization/blob/master/yunohost_project_organization.md#composition-of-groups)
-- Add a public SSH key to the [project keys document](https://github.com/YunoHost/project-organization/blob/master/ynh-keys.md) and to all CI servers
-- Create an account on ci-apps with a random password (to be modified) for [kanboard](https://ci-apps.yunohost.org/kanboard)
-- Create an account on ci-apps-dev for Jenkins
+- Add to Apps group in GitHub. [->](https://github.com/orgs/YunoHost/teams/apps/members)
+- As well for YunoHost-Apps (Must be owner of the [organization](https://github.com/orgs/YunoHost-Apps/people)). [->](https://github.com/orgs/YunoHost-Apps/teams/apps-group/members)
+- Add to Apps group on the forum [->](https://forum.yunohost.org/groups/Apps)
+- Update group members into project organization documents [->](https://github.com/YunoHost/project-organization/blob/master/yunohost_project_organization.md#composition-of-groups) and [->](https://github.com/YunoHost/project-organization/blob/master/yunohost_project_organization_fr.md#composition-des-groupes)
+- Add a public ssh key. [->](https://github.com/YunoHost/project-organization/blob/master/ynh-ssh-keys.md)
+- Add ssh key to all CI servers.
+- Create an account on ci-apps with a ramdom password (to be modified) for [https://ci-apps.yunohost.org/kanboard](https://ci-apps.yunohost.org/kanboard). [->](https://ci-apps.yunohost.org/yunohost/admin/)
+- Create an account on ci-apps-dev for jenkins. [->](https://ci-apps-dev.yunohost.org/yunohost/admin)
 
-## Tools for the Apps group
+## Tools for Apps group
 
-- [Official CI](https://ci-apps.yunohost.org) — `ssh admin@ci-apps.yunohost.org -p 2211`
-- [CI ARM](https://ci-apps-arm.yunohost.org) — `ssh admin@ci-apps-arm.yunohost.org -p 2211`
-- [CI unstable/testing](https://ci-apps-unstable.yunohost.org) — `ssh root@ci-apps-unstable.yunohost.org`
-- [CI dev](https://ci-apps-dev.yunohost.org) — `ssh root@ci-apps-dev.yunohost.org`
-
-  All CI servers are accessible over SSH by key only.
+- [Official CI](https://ci-apps.yunohost.org) `ssh admin@ci-apps.yunohost.org -p 2211`
+- [CI ARM](https://ci-apps-arm.yunohost.org) `ssh admin@ci-apps-arm.yunohost.org -p 2211`
+- [CI unstable/testing](https://ci-apps-unstable.yunohost.org) `ssh root@ci-apps-unstable.yunohost.org`
+- [CI dev](https://ci-apps-dev.yunohost.org) `ssh root@ci-apps-dev.yunohost.org`  
+*All CI are accessible in ssh by key only.*
 - [Dashboard](https://dash.yunohost.org/)
 - [Kanboard](https://ci-apps.yunohost.org/kanboard)
 - [Experimental helpers](https://github.com/YunoHost-Apps/Experimental_helpers)
-- [Logs of the Apps XMPP chat room](https://im.yunohost.org/logs/apps)
+- [Official helpers](https://yunohost.org/#/packaging_apps_helpers_en)
+- [Logs of Apps XMPP chat room](https://im.yunohost.org/logs/apps)
+- [Apps list](https://yunohost.org/#/apps)
 - [Example app](https://github.com/YunoHost/example_ynh)
 
 ## Topics and repositories to follow
 
 - [https://github.com/YunoHost/example_ynh](https://github.com/YunoHost/example_ynh)
-- All official apps: [https://github.com/YunoHost-Apps](https://github.com/YunoHost-Apps)
+- All Official apps [https://github.com/YunoHost-apps](https://github.com/YunoHost-apps)
 - [https://github.com/YunoHost/apps](https://github.com/YunoHost/apps)
 - [https://github.com/YunoHost/package_check](https://github.com/YunoHost/package_check)
+- [https://github.com/YunoHost/CI_package_check](https://github.com/YunoHost/CI_package_check)
 - [https://github.com/YunoHost/package_linter](https://github.com/YunoHost/package_linter)
-- Forum: [official topic for Apps group news](https://forum.yunohost.org/t/official-topic-for-apps-group-news/5807), [announcements](https://forum.yunohost.org/c/announcement/official-apps), [support](https://forum.yunohost.org/c/support/apps), [apps packaging room](https://forum.yunohost.org/c/contribute-room/apps-packaging)
+- [https://forum.yunohost.org/t/official-topic-for-apps-group-news/5807](https://forum.yunohost.org/t/official-topic-for-apps-group-news/5807)
+- [https://forum.yunohost.org/c/announcement/official-apps](https://forum.yunohost.org/c/announcement/official-apps)
+- [https://forum.yunohost.org/c/support/apps](https://forum.yunohost.org/c/support/apps)
+- [https://forum.yunohost.org/c/contribute-room/apps-packaging](https://forum.yunohost.org/c/contribute-room/apps-packaging)
 
-The Apps group also uses a
-[PR model / validation checklist](https://github.com/YunoHost/project-organization/blob/master/apps_group_PR_model.md)
-for reviewing application packaging pull requests.
+{/*
+  Generated by scripts/project_organization_doc_generate.py from
+  YunoHost/project-organization @ 7139905
+  Do not edit by hand: edits will be overwritten by the sync job.
+*/}
