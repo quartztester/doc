@@ -5,7 +5,7 @@ title: Using YunoHost as a Tor Hidden Service
 
 :::warning
 This tuto is not finished ! Some data could leak with this setup like the main domain of your YunoHost, so it's not a "Hidden Service".
-See [The official Tor hidden service documentation](https://www.torproject.org/docs/tor-hidden-service.html.en), in particular the [recommendations on server-side firewalls](https://support.torproject.org/apt/hidserv/#how-can-i-make-sure-my-hidden-service-server-does-not-leak-its-ip) to make sure the server never talks to the clearnet outside of Tor.
+See [The official Tor hidden service documentation](https://community.torproject.org/onion-services/setup/), in particular the [advanced recommendations](https://community.torproject.org/onion-services/advanced/) to make sure the server never talks to the clearnet outside of Tor.
 :::
 
 ###  Installing Tor
@@ -90,7 +90,7 @@ The setup above works, but does **not** hide the server's IP address. Before tru
 
   The webadmin remains reachable through the hidden service itself (`https://random123456789.onion/yunohost/admin`), so administration is not lost. Do not close the ports until you have confirmed the webadmin works through Tor.
 
-- **Outgoing connections.** The server still talks to the clearnet on its own (apt and YunoHost update checks, DNS queries, mail over ports 25/587/993, SSH logins from your machine...), each of which reveals its IP. The firewall command above only blocks *incoming* traffic. Fully hiding the server requires routing all its traffic through Tor as recommended by the [official Tor documentation](https://support.torproject.org/apt/hidserv/#how-can-i-make-sure-my-hidden-service-server-does-not-leak-its-ip), which is out of the scope of this tuto.
+- **Outgoing connections.** The server still talks to the clearnet on its own (apt and YunoHost update checks, DNS queries, mail over ports 25/587/993, SSH logins from your machine...), each of which reveals its IP. The firewall command above only blocks *incoming* traffic. Fully hiding the server requires routing all its traffic through Tor as recommended by the [official Tor documentation](https://community.torproject.org/onion-services/advanced/), which is out of the scope of this tuto.
 
 - **Shared infrastructure.** If the main domain and the hidden service run on the same server with the same apps, users of the clearnet site can be correlated with hidden-service users through the app data itself. Do not use one YunoHost instance both as a normal public server and as a hidden service if the two must stay unrelated.
 
