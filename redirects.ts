@@ -77,7 +77,8 @@ const redirects_from_grav: Array<{ from: string; to: string }> = [
 
   { from: '/asking_for_help_efficiently',             to: '/community/help', },
   { from: '/chat_rooms',                              to: '/community/chat_rooms', },
-  { from: '/faq',                                     to: '/community/faq', },
+  { from: '/faq',                                     to: '/admin/faq', },
+  { from: '/community/faq',                           to: '/admin/faq', },
   { from: '/help',                                    to: '/community/help', },
   { from: '/press_kit',                               to: '/community/press_kit', },
   { from: '/project_budget',                          to: '/community/project_budget', },
