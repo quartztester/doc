@@ -57,6 +57,8 @@ Your domain looks like *random123456789.onion*
 
 :::tip
 The `/var/lib/tor/hidden_service/` folder contains the private key which *is* your `.onion` address: back this folder up (and keep the backup safe), otherwise the address is lost if the server dies.
+
+Note that YunoHost's stock system backup does **not** include `/var/lib/tor` (its backup hooks cover LDAP, homes, settings, certificates, mail — not Tor). Either copy the folder off-server on a schedule, or drop a pair of `22-conf_tor_hidden_service` hooks into `/etc/yunohost/hooks.d/backup` and `/etc/yunohost/hooks.d/restore` so `yunohost backup create` archives and restores it with correct `debian-tor` ownership.
 :::
 
 ### Add the .onion domain to YunoHost
@@ -66,6 +68,43 @@ yunohost domain add random123456789.onion
 ```
 
 YunoHost detects the `.onion` domain and installs a self-signed certificate for it (Let's Encrypt cannot issue certificates for `.onion` domains). Visitors using Tor Browser will get a certificate warning, which is expected — verifying the certificate fingerprint out-of-band is the only way to get real authentication.
+
+:::danger The stock self-signed certificate leaks your main domain
+Stock YunoHost signs a freshly created self-signed certificate with a server-wide CA whose **Common Name and Organization are your main (clearnet) domain**. That chain is sent during the TLS handshake, so anyone visiting the `.onion` address sees your real domain in the browser's certificate viewer without loading a single page. This is the *only* leak in this whole setup that an onion visitor gets for free, and it is not fixable by hiding anything else — so replace the certificate before serving anything sensitive.
+:::
+
+Replace it with a standalone self-signed certificate that references nothing but the `.onion` name:
+
+```bash
+ONION=$(cat /var/lib/tor/hidden_service/hostname)
+openssl req -x509 -newkey rsa:2048 -nodes \
+  -keyout /tmp/onion-key.pem -out /tmp/onion-crt.pem -days 3650 \
+  -subj "/CN=$ONION/O=YunoHost Self-signed" \
+  -addext "subjectAltName=DNS:$ONION,DNS:www.$ONION,DNS:ns.$ONION"
+```
+
+Install it into a fresh history folder and repoint YunoHost's symlink (the same layout `yunohost domain cert` uses, so nothing else breaks):
+
+```bash
+HIST=/etc/yunohost/certs/$ONION-history
+NEW=$HIST/$(date +%Y%m%d.%H%M%S)-neutral-selfsigned
+mkdir -p "$NEW"
+cp /tmp/onion-crt.pem "$NEW/crt.pem"; cp /tmp/onion-key.pem "$NEW/key.pem"
+chmod 640 "$NEW/crt.pem" "$NEW/key.pem"; chgrp ssl-cert "$NEW/crt.pem" "$NEW/key.pem"
+ln -sfn "$NEW" "$NEW.new" && mv -Tf "$NEW.new" /etc/yunohost/certs/$ONION
+nginx -t && systemctl reload nginx
+```
+
+Verify the served chain is now a *single* certificate with no main-domain issuer:
+
+```bash
+echo | openssl s_client -connect 127.0.0.1:443 -servername "$ONION" -showcerts 2>/dev/null | grep -c 'BEGIN CERT'   # must print 1
+echo | openssl s_client -connect 127.0.0.1:443 -servername "$ONION" 2>/dev/null | openssl x509 -noout -issuer        # issuer == subject == the onion
+```
+
+:::warning Regenerating the certificate brings the leak back
+`yunohost domain cert install <onion> --self-signed` (and automatic renewal) re-sign with the leaking server CA. If you need regeneration to stay safe, see [PR quartztester/yunohost#13](https://github.com/quartztester/yunohost/pull/13), which routes `.onion` domains through a standalone self-signed signer automatically.
+:::
 
 ### Avoid SSO redirection (optional)
 
